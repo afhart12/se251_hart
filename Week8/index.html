@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 8 Lab</title>
+    <style>
+        .output {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 64px;
+            font-weight: bold;
+            display: none;
+        }
+        form {
+            display: grid;
+            grid-template-columns: minmax(100px, max-content) auto;
+            grid-template-rows: min-content;
+        }
+        button {
+            margin-top: 30px;
+        }
+        label {
+            margin-right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Week 8 Lab: AJAX & Fetch API in JavaScript</h1>
+    <form id="starWarsForm">
+        <select id="categorySelect" name="category">
+            <option value="">--- Select a Category ---</option>
+        </select>
+        <input id="categoryId" type="number" placeholder="1" maxlength="1" required>
+        <button id="submit">Submit</button>
+    </form>
+    <div class="output">
+        Message placeholder
+    </div>
+    <script>
+
+        let options = [`planets`, `starships`, `vehicles`, `people`, `films`, `species`]; 
+        let categorySelect = document.querySelector("#categorySelect");
+
+        options.forEach(optionText => {
+            const option = document.createElement("option");
+
+            option.value = optionText;
+            option.textContent = optionText;
+
+            categorySelect.appendChild(option);
+        })
+
+        let form = document.querySelector("#starWarsForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            console.log("Form submitted!");
+            getData();
+        });
+
+        async function getData() {
+            let category = document.querySelector("#categorySelect").value;
+            let id = document.querySelector("#categoryId").value;
+
+            let url = `https://swapi.dev/api/${category}/${id}`;
+
+            let outputDiv = document.querySelector(".output");
+
+            try {
+
+                let response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error("resource not found");
+                }
+
+                let data = await response.json();
+                console.log(data);
+
+                let entries = Object.entries(data);
+                let firstThree = entries.slice(0, 3);
+
+                
+                outputDiv.innerHTML = "";
+                firstThree.forEach(([key, value]) => {
+                    outputDiv.innerHTML += `
+                    <p>${key}: ${value}</p>
+                    `;
+                });
+
+                outputDiv.style.display = "block";
+
+            } catch (error) {
+                console.error(error);
+
+                outputDiv.innerHTML = `
+                    <p>Error: ${error.message}</p>
+                    `;
+                outputDiv.style.display = "block";
+            }
+        };
+
+
+
+
+        
+
+      
+       
+    </script>
+</body>
+</html>
