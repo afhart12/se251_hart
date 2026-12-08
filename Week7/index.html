@@ -13,34 +13,41 @@
     <div id="form">
         
         <form name="info">
-            <p>
+            <p id="fn-label">
             First Name <br />
             <input type="text" id="first-name"/> <span id="fn-error"> </span>
             </p>
             
-            <p>
+            <p id="ln-label">
             Last Name <br />
             <input type="text" id="last-name"/> <span id="ln-error"> </span>
             </p>
             
-            <p>
+            <p id="email-label">
             Email <br />
             <input type="text" id="email"/> <span id="email-error"> </span>
             </p>
+
+            <p id="confirm-label">
+            Confirm Email <br />
+            <input type="text" id="confirm-email" /> <span id="confirm-error"> </span>
+            </p>
             
-            <p>
+            <p id="phone-label">
             Phone Number <br />
             <input type="text" id="phone"/> <span id="phone-error"> </span>
             </p>
             
-            <input type="button" value="Submit" onclick="" />
+            <input id="submit" type="button" value="Submit" onclick="validateForm()" />
         </form>
 
     </div>
 
+    <div id="errors"></div>
+
     <div id="confirmation">
         <h1>Confirmation</h1>
-        <p id="info">
+        <div id="info"></div>
         </p>
     </div>
 

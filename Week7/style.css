@@ -22,3 +22,16 @@
 	display: none;
 }
 
+.errorLabel {
+	color: red;
+}
+
+.normalLabel {
+	color: black;
+}
+
+span {
+	color: red;
+	font-weight: bold;
+}
+
