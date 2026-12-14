@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F5</title>
+    <style>
+      
+    </style>
+</head>
+<body>
+    <h1>Final Exam Problem #5</h1>
+    <main>
+        <div>
+            <input type="number" value="5" id="a"> + <input type="number" value="5" id="b"> = <input type="number" id="sum" disabled>
+        </div>
+
+        <button id="submit">Add The Numbers</button>
+    </main>
+    <script>
+        
+        /*
+            Create a function called add() that accepts two arguments:
+                * a
+                * b
+                Return the sum of a and b
+
+            When the button is clicked:
+                Call an anonymous function  
+                The anonymous function will call the add() function
+                    Pass the values of the inputs to the add() function as Numbers
+                        Hint: type cast the values as numbers by using the Number() constructor function
+                        Example: Number("string value");
+                
+                Display the returned value in the last input field
+       */
+
+       function add(a, b) {
+            return a + b;
+       }
+
+       let submit = document.getElementById("submit");
+
+       submit.addEventListener(submit, function(event) {
+            event.preventDefault();
+            let a = Number(document.getElementById("a"));
+            let b = Number(document.getElementById("b"));
+
+            //add(a, b);
+
+            let sum = document.getElementById("sum");
+
+            sum.value = add(a, b);
+
+            sum.innerHTML = `${sum}`;
+
+
+       })
+
+
+    
+
+
+
+
+
+    
+    </script>
+
+</body>
+</html>

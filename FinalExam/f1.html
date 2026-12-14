@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1</title>
+    <style>
+        .output {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 64px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .errorLabel {
+	        color: #FF0000;
+        }
+
+        .normalLabel {
+	        color: #000000;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Final Exam Problem #1</h1>
+    <form id="name-form" action="./f1.html">
+        <label for="name" id="name-label">What is your name?</label>
+        <input type="text" id="name-input" placeholder="Type your name" required>
+        <button id="submit">Submit</button>
+    </form>
+    <div id="output" class="output">
+        Message placeholder
+        <h1 id="info"></h1>
+    </div>
+    <script>
+        /*
+            When the button is clicked:
+                Use RegEx to ensure that there are only letters and spaces in the text box
+                If there are numbers or special characters:
+                    Display the output 
+                    Change the output color to `#FF0000`
+                    Add an error message to the output stating: `Please use letters only.`
+                If there are only letters:
+                    Hide the form
+                    Display the output
+                    Change the output color to `#000000`                    
+                    Add text to the output that says:
+                        "Hello, <the typed name>. Welcome to your final exam!"
+        */
+
+        function validateForm() {
+            let name = document.getElementById("name-input");
+            let namePattern = /^[A-Za-z\-]+$/;
+
+            let errors = [];
+
+            if (!namePattern.test(name.value)) {
+                document.getElementById("info").className = "errorLabel";
+                errors.push("Please use letters only.");
+            } else {
+
+                let outputText = document.getElementById("info");
+                outputText.innerHTML = 
+                `Hello, ${name.value}. Welcome to your final exam!`
+            }
+
+        }
+
+        let form = document.querySelector("#name-form");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            console.log("Form submitted!");
+            validateForm();
+        })
+        
+
+        
+        
+
+
+    </script>
+</body>
+</html>

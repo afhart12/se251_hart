@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F2</title>
+    <style>
+        .output {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 64px;
+            font-weight: bold;
+            display: none;
+        }
+        form {
+            display: grid;
+            grid-template-columns: minmax(100px, max-content) auto;
+            grid-template-rows: min-content;
+        }
+        button {
+            margin-top: 30px;
+        }
+        label {
+            margin-right: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Final Exam Problem #2</h1>
+    <form>
+        <label for="city">City</label>
+        <input type="text" name="city" id="city" disabled>
+
+        <label for="state">State</label>
+        <input type="text" name="state" id="state" disabled>
+
+        <label for="zip">What is your postal code (ZIP)?</label>
+        <input type="number" name="zip" id="zip" placeholder="02711" maxlenght="5">
+
+        <button id="submit">Submit</button>
+    </form>
+    <div class="output">
+        Message placeholder
+    </div>
+    <script>
+       /*
+            Make sure your CORS extension is on
+            Query select all the inputs and store them in a list
+            Add an event listener to the button
+            When the button is clicked:
+                Call an async function
+                The asynchronous function will do the following:
+                    Fetch a location using a geocoding library: `https://nominatim.openstreetmap.org/search?postalcode=02818&country=US&format=json&addressdetails=1`
+                        (More documentation can be researched if needed: https://nominatim.openstreetmap.org/ui/about.html)
+                    
+                    Note: The postal code (i.e. zip code) value in the url should come from the zip input field from the form
+                    console.log() the returned data
+                    Observe that there is a key `display_name` that contains a comma separated address
+                    Use the Array Object's split() method to return an array containing each address item
+                    console.log() the new array that was returned from the split(), which should contain five items
+                    Finally, populate the city and state text boxes with the city and state using the data in the new array
+        */
+
+        
+
+
+        
+
+
+    </script>
+</body>
+</html>
