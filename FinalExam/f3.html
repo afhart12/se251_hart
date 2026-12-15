@@ -51,10 +51,10 @@
         let counter = 0;
 
         let config = {
-            tag: `div`,
-            id: `m`,
-            class: `message`,
-            parent: `main`
+            tag: "div",
+            id: "m",
+            class: "message",
+            parent: "main"
         };
 
 
@@ -85,16 +85,24 @@
                 Return the element
         */
         
-        function addMessage(message, obj) {
+        function addMessage(message, obj = { 
+            tag: "p",
+            id: "p",
+            class: "basic",
+            parent: "body"
+        }) {
             let element = document.createElement(obj.tag);
 
-            element.setAttribute(id, (obj.id + counter));
-            counter++;
-            element.setAttribute(element.class, obj.class);
-            element.setAttribute(textContent, message.value);
-            obj.querySelector(obj.parent);
+            element.setAttribute("id", (obj.id + counter));
 
-            
+            counter++;
+
+            element.setAttribute("class", obj.class);
+            element.textContent = message;
+            let parent = document.querySelector(obj.parent);
+            parent.appendChild(element);
+
+            return element;
 
         }
 
@@ -108,16 +116,9 @@
                     They will also include data automatically inserted by the function below.
         */ 
 
-        messages.forEach(([key, value]) => {
-            addMessage(messages[key], config);
-        })
-
-
-
-        
-
-
-
+        messages.forEach(message => {
+            addMessage(message, config);
+        });
 
 
 

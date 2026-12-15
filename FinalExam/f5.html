@@ -42,19 +42,16 @@
 
        let submit = document.getElementById("submit");
 
-       submit.addEventListener(submit, function(event) {
+       submit.addEventListener("click", function(event) {
             event.preventDefault();
-            let a = Number(document.getElementById("a"));
-            let b = Number(document.getElementById("b"));
+            let a = Number(document.getElementById("a").value);
+            let b = Number(document.getElementById("b").value);
 
             //add(a, b);
 
             let sum = document.getElementById("sum");
 
             sum.value = add(a, b);
-
-            sum.innerHTML = `${sum}`;
-
 
        })
 

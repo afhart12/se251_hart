@@ -58,7 +58,34 @@
                 Finally, append each completed row to main
         */
 
+        // sort by age descending
+        people.sort((a, b) => b.age - a.age);
 
+        //select main
+        let main = document.querySelector("main");
+
+        //loop through people
+        people.forEach(person => {
+            let row = document.createElement("div");
+
+            row.setAttribute("class", "row");
+
+            //set color based on age
+            if (person.age < 21) {
+                row.style.color = "blue";
+            } else {
+                row.style.color = "red";
+            }
+
+            //loop through object properties
+            for (let property in person) {
+                let cell = document.createElement("div");
+                cell.textContent = person[property];
+                row.appendChild(cell);
+            }
+
+            main.appendChild(row);
+        });
         
         
 

@@ -35,7 +35,7 @@
         <input type="text" name="state" id="state" disabled>
 
         <label for="zip">What is your postal code (ZIP)?</label>
-        <input type="number" name="zip" id="zip" placeholder="02711" maxlenght="5">
+        <input type="number" name="zip" id="zip" placeholder="02711" maxlength="5">
 
         <button id="submit">Submit</button>
     </form>
@@ -61,10 +61,43 @@
                     Finally, populate the city and state text boxes with the city and state using the data in the new array
         */
 
-        
+        // query all inputs
+        let inputs = document.querySelectorAll("input");
 
+        // button
+        let button = document.getElementById("submit");
 
-        
+        // event listener
+        button.addEventListener("click", function(event) {
+            event.preventDefault();
+            getLocation();
+        });
+
+        // async function
+        async function getLocation() {
+            let zip = document.getElementById("zip").value;
+
+            let url = `https://nominatim.openstreetmap.org/search?postalcode=${zip}&country=US&format=json&addressdetails=1`;
+
+            try {
+
+                let response = await fetch(url);
+                let data = await response.json();
+
+                console.log(data);
+
+                let addressArray = data[0].display_name.split(",");
+
+                console.log(addressArray);
+
+                document.getElementById("city").value = addressArray[1].trim();
+
+                document.getElementById("state").value = addressArray[3].trim();
+
+            } catch(error) {
+                console.log(error);
+            }
+        }
 
 
     </script>
